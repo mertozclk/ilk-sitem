@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mert Özçelik</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #4CAF50;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #333;
+      color: white;
+      margin-top: 20px;
+    }
+    img {
+      width: 150px;
+      border-radius: 50%;
+      display: block;
+      margin: 10px auto;
+    }
+    /* dört işlem tasarım */
+    .hesap {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .hesap input, .hesap select, .hesap button {
+      padding: 6px;
+      margin: 6px 4px 0 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .hesap button {
+      background: #4CAF50;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>İlk Sayfam</h1>
+  </header>
+
+  <main>
+    <h2>Hakkımda</h2>
+    <p>Merhaba Ben Mert, bilgisayar dersinde web tasarımı öğreniyorum. Bu sayfa, HTML ve CSS konusundaki ilk ödevim.</p>
+
+    <h2>İlgi Alanlarım</h2>
+    <ul>
+      <li>Bilgisayar ve yazılım</li>
+      <li>Oyun oynamak</li>
+      <li>Web tasarımı</li>
+    </ul>
+
+    
+
+    <!-- dört işlem -->
+    <div class="hesap">
+      <h3>Dört İşlem</h3>
+      <input type="number" id="sayi1" placeholder="1. sayı">
+      <select id="islem">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
+      </select>
+      <input type="number" id="sayi2" placeholder="2. sayı">
+      <button type="button" onclick="hesapla()">Hesapla</button>
+      <div id="sonuc" style="margin-top:8px;font-weight:600"></div>
+    </div>
+
+    <h2>İletişim</h2>
+    <p>E-posta: <a href="mailto:mert07ozcelik@gmail.com">mert07ozcelik@gmail.com</a></p>
+  </main>
+
+  <footer>
+    <p>© 2025 Mert Özçelik</p>
+  </footer>
+
+  <script>
+    function hesapla() {
+      const s1 = Number(document.getElementById('sayi1').value);
+      const s2 = Number(document.getElementById('sayi2').value);
+      const op = document.getElementById('islem').value;
+      let res = '';
+        if (op === '+') res = s1 + s2;
+        else if (op === '-') res = s1 - s2;
+        else if (op === '*') res = s1 * s2;
+        else if (op === '/') res = (s2 === 0) ? 'tanımsız' : (s1 / s2);
+
+      document.getElementById('sonuc').innerText = 'Sonuç: ' + res;
+    }
+  </script>
+</body>
+</html>
